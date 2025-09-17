@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Contemporary Dining</title>
+  <meta name="description" content="Lumina: a sleek, modern dining experience with globally inspired dishes and crafted cocktails." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --panel: #0f1115;
+      --text: #eef2f6;
+      --muted: #a3acba;
+      --accent: #7c5cff; /* indigo/cyan blend */
+      --accent-2: #22d3ee;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --line: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1000px 600px at 100% -10%, rgba(34,211,238,.10), transparent 45%),
+                  radial-gradient(800px 500px at -10% 10%, rgba(124,92,255,.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ---------- NAV (sleeker + subtle animation) ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 10%;
+      backdrop-filter: blur(10px) saturate(1.2);
+      background: color-mix(in oklab, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+      transition: padding .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .nav-compact { padding: 10px 10%; background: color-mix(in oklab, var(--bg) 86%, transparent); border-color: rgba(255,255,255,.12); }
+
+    nav .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; letter-spacing:.3px }
+    nav ul { display: flex; gap: 24px; list-style: none; margin:0 }
+    nav a { color: var(--text); text-decoration: none; font-weight: 500; position: relative; opacity:.9 }
+    nav a::after { content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px; background: linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:2px; transition: width .25s ease; }
+    nav a:hover { opacity:1 }
+    nav a:hover::after { width: 100%; }
+
+    /* ---------- HERO (animated gradient + parallax chips) ---------- */
+    .hero {
+      position: relative; overflow: clip; text-align: center;
+      padding: 110px 20px 96px;
+      color: #fff;
+      background: radial-gradient(1200px 900px at 50% -20%, rgba(124,92,255,.45), transparent 45%),
+                  radial-gradient(1200px 900px at 50% 120%, rgba(34,211,238,.35), transparent 35%),
+                  linear-gradient(135deg, #121420, #0e0f14);
+      isolation: isolate;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:-20% -20% -20% -20%;
+      background: conic-gradient(from 0deg, rgba(124,92,255,.12), rgba(34,211,238,.12), rgba(124,92,255,.12));
+      filter: blur(60px); opacity:.7; z-index:-1;
+      animation: hueflow 14s linear infinite;
+    }
+    @keyframes hueflow { to { transform: rotate(1turn); } }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif; font-weight: 600;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 1.05; margin: 0 0 12px;
+      text-shadow: 0 6px 30px rgba(0,0,0,.45);
+    }
+    .hero p { font-size: 1.15rem; max-width: 720px; margin: 0 auto 24px; opacity:.92 }
+
+    .cta {
+      display: inline-block; padding: 14px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071019; font-weight: 700; text-decoration: none; box-shadow: var(--shadow);
+      transform: translateZ(0); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(34,211,238,.25); }
+
+    .chips { margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; perspective: 800px; }
+    .chip { background: rgba(255,255,255,.08); border: 1px solid var(--line); color:#dbeafe; padding:8px 12px; border-radius:999px; font-size:14px; transform: translateZ(0); transition: transform .3s ease; }
+    .chip:hover { transform: translateY(-2px) rotateX(6deg); }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 80px 10%; }
+    h2.section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+    p.section-lead { color: var(--muted); margin-bottom: 36px; }
+
+    /* ---------- MENU (cards with lift + shimmer) ---------- */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .menu-card { position:relative; background: var(--panel); padding: 16px; border-radius: var(--radius); border:1px solid var(--line); box-shadow: var(--shadow); overflow:hidden; transform: translateY(0); transition: transform .25s ease, border-color .25s ease; }
+    .menu-card::after { content:""; position:absolute; inset:0; background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,.08), transparent 60%); transform: translateX(-100%); transition: transform .8s ease; }
+    .menu-card:hover { transform: translateY(-6px); border-color: rgba(124,92,255,.35); }
+    .menu-card:hover::after { transform: translateX(100%); }
+    .menu-card img { width: 100%; height: 190px; object-fit: cover; border-radius: calc(var(--radius) - 4px); margin-bottom: 14px; filter: saturate(1.05) contrast(1.02); }
+    .menu-card h3 { margin-bottom: 6px; display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+    .price { color: #22d3ee; font-weight: 700; }
+
+    /* ---------- GALLERY (tilt on hover) ---------- */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .gallery figure { position:relative; border-radius: var(--radius); overflow:hidden; border:1px solid var(--line); background:#0e1116; transform-style: preserve-3d; perspective: 800px; }
+    .gallery img { width: 100%; height: 400px; object-fit: cover; transition: transform .5s ease; display:block }
+    .gallery figure:hover img { transform: scale(1.05) rotateX(3deg); }
+
+    /* ---------- RESERVATION (glass panel + toast) ---------- */
+    form { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; }
+    input, select, textarea { padding: 14px; border-radius: var(--radius); border:1px solid var(--line); outline: none; background: rgba(255,255,255,.03); color: var(--text); transition: box-shadow .2s ease, border-color .2s ease; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(124,92,255,.35); border-color: rgba(124,92,255,.5); }
+    button.submit { padding: 14px 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; border-radius: 999px; font-weight: 700; cursor: pointer; transition: filter .2s ease, transform .2s ease; color:#071019 }
+    button.submit:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); display: none; }
+    .toast.show { display: grid; gap: 6px; }
+    .small { color: var(--muted); font-size: .95rem; }
+
+    /* ---------- ANIMATE ON SCROLL ---------- */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cta, .menu-card, .gallery img, .chip, .reveal { transition: none !important; }
+      .hero::before { animation: none; }
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: #0a0b0f; padding: 40px 10%; text-align: center; font-size: 0.9rem; color: var(--muted); border-top:1px solid var(--line) }
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <div class="logo">Lumina</div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Where Modern Meets Flavor</h1>
+    <p>Global flavors. Sleek atmosphere. Craft cocktails. Welcome to Lumina, your new go-to dining destination.</p>
+    <a href="#reserve" class="cta">Book a Table</a>
+    <div class="chips" aria-hidden="true">
+      <span class="chip">🔥 Charcoal Grill</span>
+      <span class="chip">🍸 Craft Cocktails</span>
+      <span class="chip">🥖 House Bread</span>
+      <span class="chip">🌿 Local Greens</span>
+      <span class="chip">🍮 Basque Cheesecake</span>
+    </div>
+  </header>
+
+  <section id="menu" class="reveal">
+    <h2 class="section-title">Featured Dishes</h2>
+    <p class="section-lead">Curated with modern techniques and local ingredients.</p>
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="tuna-1957234_640.jpg" alt="Seared tuna dish">
+        <h3>Seared Ahi Tuna <span class="price">$24</span></h3>
+        <p class="small">Citrus glaze, sesame crust, microgreens</p>
+      </article>
+      <article class="menu-card">
+        <img src="burger-1156564_640.jpg" alt="Gourmet burger">
+        <h3>Truffle Burger <span class="price">$18</span></h3>
+        <p class="small">Wagyu beef, truffle aioli, brioche bun</p>
+      </article>
+      <article class="menu-card">
+        <img src="fried-lobster-with-vegetable-salads-5211494_640.jpg" alt="Pasta dish">
+        <h3>Lobster Pasta <span class="price">$28</span></h3>
+        <p class="small">Fresh linguine, lobster tail, saffron cream</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="reveal">
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-lead">Step inside and feel the vibe.</p>
+    <div class="gallery">
+      <figure><img src="furniture-3238294_640.jpg" alt="Dining area"></figure>
+      <figure><img src="alcoholic-beverages-1845295_640.jpg" alt="Cocktail bar"></figure>
+      <figure><img src="chefs-4055824_640.jpg" alt="Chef plating"></figure>
+      <figure><img src="light-bulbs-1854161_640.jpg" alt="Ambient lights"></figure>
+    </div>
+  </section>
+
+  <section id="reserve" class="reveal">
+    <h2 class="section-title">Reservations</h2>
+    <p class="section-lead">Reserve your table in seconds.</p>
+    <form id="reservationForm" novalidate>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <div style="display:grid;grid-template-columns:1fr 1fr; gap:12px">
+        <input type="date" name="date" required>
+        <input type="time" name="time" required>
+      </div>
+      <select name="party" required>
+        <option value="" disabled selected>Party Size</option>
+        <option>2</option>
+        <option>4</option>
+        <option>6</option>
+        <option>8+</option>
+      </select>
+      <textarea name="notes" placeholder="Special requests"></textarea>
+      <button type="submit" class="submit">Submit Reservation</button>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Lumina. Designed by Ignite Web Co.
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Compact nav on scroll
+    const nav = document.getElementById('nav');
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > 16) nav.classList.add('nav-compact'); else nav.classList.remove('nav-compact');
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Demo form validation + toast
+    const form = document.getElementById('reservationForm');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+    function showToast(kind, msg){
+      toast.className = 'toast show';
+      toast.style.borderColor = kind==='ok' ? 'rgba(124,92,255,.35)' : 'rgba(239,68,68,.35)';
+      toast.innerHTML = `<strong>${kind==='ok' ? 'Reservation submitted' : 'Please fix the errors'}</strong><span class="small">${msg}</span>`;
+      setTimeout(()=> toast.classList.remove('show'), 4200);
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const required = ['name','email','date','time','party'];
+      for (const k of required){ if(!fd.get(k)){ showToast('err','Missing required fields.'); return; } }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email'))){ showToast('err','Enter a valid email.'); return; }
+      showToast('ok', `Thanks, ${fd.get('name')} — we\'ll email you at ${fd.get('email')}. (Demo only)`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
